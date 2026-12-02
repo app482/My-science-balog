@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Science Blog</string>
+    <string name="brand_title">My Science Blog</string>
+    <string name="brand_subtitle_hi">विज्ञान की दुनिया में आपका स्वागत है!</string>
+    <string name="brand_tagline">Learn Science | Explore Ideas | Discover Facts</string>
+
+    <string name="nav_home">होम</string>
+    <string name="nav_facts">साइंस फैक्ट्स</string>
+    <string name="nav_blog">मेरा ब्लॉग</string>
+    <string name="nav_contact">संपर्क</string>
+
+    <string name="auth_title">My Science Blog</string>
+    <string name="auth_subtitle">विज्ञान, अंतरिक्ष और पर्यावरण से जुड़े अपने ब्लॉग लिखें और हर डिवाइस पर सहेजें।</string>
+    <string name="auth_button_google">Sign in with Google</string>
+    <string name="auth_error_cancelled">Sign-in was cancelled. Tap below to try again.</string>
+
+    <string name="home_welcome_heading">स्वागत है!</string>
+    <string name="home_welcome_body">यह मेरा साइंस ब्लॉग है। यहाँ हम विज्ञान, अंतरिक्ष, पृथ्वी, पर्यावरण और नई खोजों के बारे में रोचक बातें सीखेंगे।</string>
+    <string name="home_fact_highlight_title">आज का साइंस फैक्ट</string>
+    <string name="home_recent_blogs_title">प्रमुख साइंस लेख</string>
+    <string name="home_cta_write">अपना ब्लॉग लिखें</string>
+    <string name="home_cta_explore_facts">सभी फैक्ट्स देखें</string>
+
+    <string name="facts_heading">आज का साइंस फैक्ट</string>
+    <string name="facts_subheading">प्रकृति, अंतरिक्ष और विज्ञान के अद्भुत तथ्य</string>
+    <string name="facts_saved_filter">सहेजे गए</string>
+    <string name="facts_all_filter">सभी</string>
+
+    <string name="blog_heading">मेरे साइंस ब्लॉग</string>
+    <string name="blog_my_posts_heading">आपके प्रकाशित ब्लॉग</string>
+    <string name="blog_curated_heading">विशेष साइंस लेख</string>
+    <string name="blog_write_title">अपना ब्लॉग लिखें</string>
+    <string name="blog_edit_title">ब्लॉग संपादित करें</string>
+    <string name="blog_field_title_label">ब्लॉग का नाम लिखें</string>
+    <string name="blog_field_content_label">अपना साइंस आर्टिकल लिखें</string>
+    <string name="blog_publish_button">ब्लॉग प्रकाशित करें</string>
+    <string name="blog_update_button">ब्लॉग अपडेट करें</string>
+    <string name="blog_validation_empty">कृपया ब्लॉग का नाम और जानकारी लिखें।</string>
+    <string name="blog_empty_user_posts">आपने अभी तक कोई ब्लॉग प्रकाशित नहीं किया है। नीचे \"अपना ब्लॉग लिखें\" बटन दबाकर अपना पहला विज्ञान लेख साझा करें!</string>
+    <string name="blog_delete_confirm_title">ब्लॉग हटाएं?</string>
+    <string name="blog_delete_confirm_body">क्या आप वाकई इस साइंस ब्लॉग को हटाना चाहते हैं?</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_edit">संपादित करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_sign_out">Sign Out</string>
+
+    <string name="contact_heading">संपर्क</string>
+    <string name="contact_thanks">मेरी साइंस वेबसाइट देखने के लिए धन्यवाद!</string>
+    <string name="contact_encourage">विज्ञान सीखते रहिए और नई खोज करते रहिए।</string>
+    <string name="footer_made_with">Made with love for Science Lovers</string>
+    <string name="footer_copyright">© 2026 My Science Blog</string>
+
+    <string name="cd_hero_banner">Science cosmos and discovery banner illustration</string>
+    <string name="cd_article_cover">Science article illustration</string>
+    <string name="cd_bookmark_toggle">Toggle fact bookmark</string>
+    <string name="cd_write_blog">Write new science blog post</string>
+    <string name="cd_back">Navigate back</string>
+</resources>

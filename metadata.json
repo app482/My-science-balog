@@ -1,0 +1,6 @@
+{
+  "name": "Science Blog",
+  "description": "Explore Hindi and English science facts, space and Earth articles, and publish your own science blog posts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

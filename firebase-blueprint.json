@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "A user-authored science blog article stored under the user's collection.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the post author."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the science blog article (1-120 characters)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Body content of the science blog article (1-5000 characters)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Science topic category identifier.",
+          "enum": ["SPACE", "EARTH", "ENVIRONMENT", "PHYSICS", "BIOLOGY", "GENERAL"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was published (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was last edited (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "content", "category", "createdAt", "updatedAt"]
+    },
+    "FactBookmark": {
+      "title": "FactBookmark",
+      "description": "A user's saved bookmark for a curated science fact.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "factId": {
+          "type": "string",
+          "description": "Identifier of the curated science fact."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmarked (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "factId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/posts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/BlogPost"
+      },
+      "description": "Science blog articles authored and owned by the signed-in user."
+    },
+    "/users/{userId}/bookmarks/{factId}": {
+      "schema": {
+        "$ref": "#/entities/FactBookmark"
+      },
+      "description": "Science facts bookmarked by the signed-in user."
+    }
+  }
+}

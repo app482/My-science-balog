@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidBlogCategory(category) {
+      return category in ['SPACE', 'EARTH', 'ENVIRONMENT', 'PHYSICS', 'BIOLOGY', 'GENERAL'];
+    }
+
+    function isValidBlogPost(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 120 &&
+             data.content is string &&
+             data.content.size() >= 1 &&
+             data.content.size() <= 5000 &&
+             data.category is string &&
+             isValidBlogCategory(data.category) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidFactBookmark(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.factId is string &&
+             data.factId.size() >= 1 &&
+             data.factId.size() <= 64 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time;
+    }
+
+    match /users/{userId}/posts/{postId} {
+      allow get: if isOwner(userId) && isValidId(postId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(postId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'title', 'content', 'category', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'title', 'content', 'category', 'createdAt', 'updatedAt']) &&
+                       isValidBlogPost(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(postId) &&
+                       isValidBlogPost(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(postId);
+    }
+
+    match /users/{userId}/bookmarks/{factId} {
+      allow get: if isOwner(userId) && isValidId(factId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(factId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().factId == factId &&
+                       incoming().keys().hasAll(['userId', 'factId', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'factId', 'createdAt']) &&
+                       isValidFactBookmark(incoming());
+
+      allow update: if false;
+
+      allow delete: if isOwner(userId) && isValidId(factId);
+    }
+  }
+}
